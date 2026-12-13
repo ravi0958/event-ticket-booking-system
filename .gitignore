@@ -1,0 +1,30 @@
+# Python / Backend
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+
+# IDE / OS / Packaging
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.bundle
+*.zip

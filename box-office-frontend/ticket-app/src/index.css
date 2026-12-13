@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans tabular-nums text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+  dialog::backdrop {
+    background: rgba(28, 33, 30, 0.35);
+  }
+}
+
+/* One set of building blocks, used by every screen. */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-muted;
+  }
+  .input {
+    @apply h-11 w-full min-w-0 rounded-xl border border-line bg-surface px-3.5 text-sm text-ink transition-colors placeholder:text-muted/70 hover:border-muted/50 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent-soft;
+  }
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover disabled:border-off-soft disabled:bg-off-soft disabled:text-off;
+  }
+  .btn-secondary {
+    @apply btn border-line bg-surface text-ink hover:bg-off-soft disabled:text-off;
+  }
+  .btn-danger {
+    @apply btn border-danger bg-danger text-white hover:opacity-90 disabled:opacity-50;
+  }
+  .btn-icon {
+    @apply btn-secondary h-9 w-9 px-0;
+  }
+  .badge {
+    @apply inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold capitalize;
+  }
+  .alert {
+    @apply rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger;
+  }
+}
+
+dialog[open] {
+  animation: rise 0.2s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
